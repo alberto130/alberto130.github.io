@@ -1,0 +1,31 @@
+---
+title: ""
+---
+
+# Alberto Campos
+
+### Business Analytics | Business Intelligence | Data Analytics
+
+I'm a Business Analytics professional and incoming Georgia Tech M.S. Analytics student passionate about transforming data into actionable business insights through business intelligence, data visualization, and analytical problem solving.
+
+Below you'll find a selection of projects demonstrating my experience with Power BI, SQL, Python, and data analytics.
+
+## Featured Work
+
+---
+
+### U.S. Data Science Job Market Dashboard
+
+**Power BI • Power Query • DAX • SQL**
+
+Developed an interactive business intelligence dashboard to analyze U.S. data science job postings, identifying trends in salaries, hiring demand, employer ratings, and technical skill requirements. The dashboard allows users to explore the data through dynamic filters and executive-style visualizations.
+
+<br>
+
+![](images/dashboard_preview.png)
+
+<br> 
+
+[**View Project →**](job_market_dashboard.html){.project-button}
+
+> **Explore the full case study to learn more about the project's objectives, methodology, dashboard design, and key insights.** 

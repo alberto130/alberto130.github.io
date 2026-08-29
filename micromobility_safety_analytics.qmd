@@ -1,0 +1,338 @@
+---
+title: "Micromobility Safety Analytics Dashboard"
+---
+
+
+**Python • ArcGIS Pro • ArcGIS Online • ETL**
+
+Developed an end-to-end geospatial analytics solution to identify micromobility incident hotspots across the UC Riverside campus. The project involved building Python ETL workflows, geocoding incident locations, and creating interactive dashboards and publication-quality maps to support campus safety analysis.
+
+[**🗺 Launch Interactive Dashboard**](https://ucr.maps.arcgis.com/apps/dashboards/870b15ce6ec74f51b60f621985b8ae29#){.project-button}
+
+![](images/micromobility_hotspots.jpg)
+
+---
+
+# Overview
+
+This project was completed during my Business Analytics internship with UC Riverside Health, Well-Being & Safety. The objective was to transform raw micromobility incident records into actionable geospatial insights that could support campus safety planning and operational decision-making.
+
+Using Python, ArcGIS Pro, and ArcGIS Online, I developed an end-to-end analytics workflow that automated data preparation, geocoded incident locations, produced interactive dashboards, and generated publication-quality hotspot maps for reporting and stakeholder communication.
+
+---
+
+# Business Problem
+
+Campus safety teams collected micromobility incident records, but the data was difficult to analyze geographically due to inconsistent location names and the absence of standardized coordinates. Without reliable spatial data, identifying high-risk areas and communicating trends across campus required significant manual effort.
+
+The goal of this project was to create a repeatable workflow that transformed raw incident data into interactive geospatial products capable of supporting data-driven safety initiatives and long-term planning.
+
+---
+
+# Objective
+
+The primary objectives of this project were to:
+
+- Clean and standardize campus location data.
+- Automate geocoding using Python.
+- Build a reusable location reference database to reduce duplicate geocoding requests.
+- Create an interactive ArcGIS dashboard for exploring incident trends.
+- Design publication-quality hotspot maps for stakeholder reporting.
+- Develop a repeatable workflow that could be reused as new incident data became available.
+
+---
+
+# Dataset
+
+The project utilized micromobility incident records collected by UC Riverside Health, Well-Being & Safety between 2023 and 2025. Incident locations were cleaned, standardized, and geocoded before being imported into ArcGIS for spatial analysis.
+
+| Attribute | Value |
+|-----------|-------|
+| Source | UC Riverside Health, Well-Being & Safety |
+| Time Period | 2023–2025 |
+| Geographic Scope | UC Riverside Campus |
+| Data Type | Micromobility Incident Records |
+| Processing Tools | Python, Pandas, Geopy |
+| GIS Tools | ArcGIS Pro, ArcGIS Online |
+
+---
+
+# Technologies Used
+
+| Technology | Purpose |
+|------------|---------|
+| Python | Data cleaning, automation, geocoding |
+| Pandas | Data transformation |
+| ArcGIS Pro | Spatial analysis and cartography |
+| ArcGIS Online | Interactive dashboard and web map |
+| ArcGIS Dashboards | Interactive visualization |
+| OpenStreetMap (Nominatim) | Geocoding service |
+
+---
+
+# Workflow
+
+The project followed a structured geospatial analytics workflow that transformed raw incident records into multiple decision-support products.
+
+### 1. Data Preparation
+
+- Reviewed and cleaned raw micromobility incident records.
+- Standardized inconsistent campus building and location names.
+- Prepared the dataset for automated geocoding.
+
+### 2. Python Automation
+
+- Developed Python scripts to geocode incident locations.
+- Built a reusable location reference table to cache previously geocoded locations and reduce unnecessary API requests.
+- Automated the transformation of cleaned records into GIS-ready spatial data.
+
+### 3. Geospatial Analysis
+
+- Imported the geocoded data into ArcGIS Pro.
+- Performed hotspot analysis to identify areas with higher concentrations of micromobility incidents.
+- Evaluated spatial patterns across multiple years of incident data.
+
+### 4. Dashboard & Map Development
+
+- Published feature layers to ArcGIS Online.
+- Built an interactive dashboard allowing users to explore incident patterns.
+- Designed a publication-quality hotspot map for stakeholder reporting.
+
+---
+
+# Project Workflow
+
+<div class="workflow">
+
+<div class="workflow-step">
+<h3>Raw Incident Records</h3>
+<p>Campus micromobility incident data (2023–2025)</p>
+</div>
+
+<div class="workflow-arrow">↓</div>
+
+<div class="workflow-step">
+<h3>Python Automation</h3>
+<p>Cleaning, standardization, geocoding, and location reference caching</p>
+</div>
+
+<div class="workflow-arrow">↓</div>
+
+<div class="workflow-step">
+<h3>Spatial Analysis & Visualization</h3>
+<p>Spatial analysis, hotspot mapping, and feature layer creation</p>
+</div>
+
+<div class="workflow-arrow">↓</div>
+
+<div class="workflow-results">
+
+<div class="workflow-result">
+<h3>🌐 Interactive Dashboard</h3>
+<p>ArcGIS Online Dashboard</p>
+</div>
+
+<div class="workflow-result">
+<h3>🗺 Publication Map</h3>
+<p>Professional layout for stakeholder reporting</p>
+</div>
+
+</div>
+
+</div>
+
+--- 
+
+# Engineering the Data Pipeline
+
+To create a repeatable workflow, I developed a series of Python scripts that transformed raw micromobility incident records into GIS-ready datasets. Rather than manually cleaning and processing data each year, I developed a modular pipeline that standardized campus locations, automated geocoding, built reusable reference data, and combined multiple years of incident records into a single dataset for ArcGIS analysis.
+
+## 1. Cleaning & Standardization
+
+Before any geospatial analysis could be performed, the raw incident data required cleaning and standardization. Campus locations contained abbreviations, inconsistent naming conventions, misspellings, and missing values that would reduce geocoding accuracy.
+
+This script removed incomplete records, standardized location names into a consistent format, and prepared the dataset for automated geocoding.
+
+```python
+# Remove extra spaces
+incident_df["Location"] = incident_df["Location"].str.strip()
+
+# Remove rows with missing locations
+incident_df = incident_df.dropna(subset=["Location"])
+
+# Location Name Standardization
+location_fixes = {
+    "HUB": "Highlander Union Building",
+    "A&I": "Aberdeen-Inverness",
+    "AI bike cage": "Aberdeen-Inverness",
+    "CHASS": "College of Humanities Arts and Social Sciences",
+    "SRC": "Student Recreation Center",
+    "SRC North": "Student Recreation Center North",
+    "SRC South": "Student Recreation Center South",
+    ...
+}
+
+# Apply location replacements
+incident_df["Location"] = (
+    incident_df["Location"]
+    .replace(location_fixes)
+)
+```
+
+## 2. Automated Geocoding
+
+Once the incident records were cleaned, the next step was to convert campus locations into geographic coordinates for use in ArcGIS. Rather than geocoding every incident individually, the workflow first identified each unique campus location, requested its coordinates through the Nominatim geocoding service, and stored the results in a lookup table.
+
+The saved coordinates were then mapped back to every incident record, reducing redundant API requests while creating a consistent, GIS-ready dataset for spatial analysis.
+
+```python
+coordinate_lookup = {}
+
+unique_locations = incident_df["Location"].unique()
+
+print("Starting geocoding process...")
+
+for location in unique_locations:
+
+    lat, lon = get_coordinates(location)
+    coordinate_lookup[location] = (lat, lon)
+
+    print(f"{location} → {lat}, {lon}")
+
+    time.sleep(1)
+
+incident_df["Latitude"] = (
+    incident_df["Location"]
+    .map(lambda loc: coordinate_lookup[loc][0])
+)
+
+incident_df["Longitude"] = (
+    incident_df["Location"]
+    .map(lambda loc: coordinate_lookup[loc][1])
+)
+```
+## 3. Building the Reference Dataset
+
+To improve the long-term usability of the workflow, I developed a script that generated a reusable reference dataset containing standardized campus locations and their corresponding geographic coordinates. Instead of rebuilding location data for future analyses, this reference table provided a centralized source for consistent location names and coordinates.
+
+Creating this dataset made the workflow easier to maintain, reduced repetitive processing, and established a foundation that could support future campus safety projects.
+
+```python
+# Select Relevant Columns
+reference_df = combined_df[
+    ["Location", "Latitude", "Longitude"]
+]
+
+# Remove Duplicate Locations
+reference_df = (
+    reference_df
+    .drop_duplicates(subset=["Location"])
+)
+
+# Create Standard Name Column
+reference_df["Standard_Name"] = (
+    reference_df["Location"]
+)
+
+# Rename Columns
+reference_df = reference_df.rename(
+    columns={
+        "Location": "Alias"
+    }
+)
+
+# Export Reference Dataset
+reference_df.to_excel(
+    OUTPUT_FILE,
+    index=False
+)
+```
+
+## 4. Combining Annual Datasets
+
+After each year's incident records had been cleaned and geocoded, the final step was to combine them into a single master dataset for analysis. Each record was tagged with its corresponding year before being merged, creating a unified dataset that powered both the interactive ArcGIS dashboard and the publication-quality hotspot map.
+
+By consolidating multiple years of incident data into one dataset, the workflow made it possible to analyze long-term spatial patterns while maintaining a repeatable process for incorporating future data.
+
+```python
+YEARS = [2023, 2024, 2025]
+
+dataframes = []
+
+for year in YEARS:
+
+    input_file = (
+        f"01_Clean_Data\\geocoded_{year}_data.xlsx"
+    )
+
+    incident_df = pd.read_excel(input_file)
+
+    incident_df["Year"] = year
+
+    dataframes.append(incident_df)
+
+combined_df = pd.concat(
+    dataframes,
+    ignore_index=True
+)
+
+combined_df.to_excel(
+    OUTPUT_FILE,
+    index=False
+)
+```
+
+# Key Deliverables
+
+### 🐍 Python Automation Pipeline
+
+Developed multiple Python scripts to clean incident records, standardize campus locations, automate geocoding, and generate GIS-ready datasets. The workflow significantly reduced manual processing and created a repeatable pipeline for future analyses.
+
+---
+
+### 🌐 Interactive ArcGIS Dashboard
+
+Built an interactive ArcGIS Online dashboard that enabled users to explore micromobility incidents through dynamic maps and filters, allowing stakeholders to investigate spatial patterns across campus.
+
+---
+
+### 🗺 Publication-Quality Hotspot Map
+
+Designed a static hotspot map in ArcGIS Pro for publication and stakeholder communication. The layout summarized micromobility incident density across UC Riverside between 2023 and 2025 while maintaining a professional cartographic standard suitable for reports and presentations.
+
+--- 
+
+# Project Impact
+
+The completed workflow transformed raw incident records into multiple decision-support tools that could be used by UC Riverside Health, Well-Being & Safety.
+
+The project provided:
+
+- A repeatable Python workflow for preparing and geocoding future incident data.
+- An interactive ArcGIS dashboard that allowed stakeholders to explore incident patterns across campus.
+- A publication-quality hotspot map suitable for reports, presentations, and stakeholder communication.
+- A standardized geospatial dataset that reduced manual processing and improved consistency across analyses.
+
+---
+
+# Lessons Learned
+
+This project demonstrated that successful analytics projects extend well beyond visualization. Building an effective geospatial analysis required careful data cleaning, automation, and validation before any mapping or dashboard development could begin.
+
+I also gained practical experience working with stakeholders and producing deliverables for real organizational use. Designing interactive dashboards and publication-quality maps emphasized the importance of communicating analytical results in ways that are both accurate and accessible to non-technical audiences.
+
+---
+
+# Future Improvements
+
+If this project were expanded further, I would:
+
+- Integrate live incident records through automated data pipelines.
+- Develop additional dashboard filters for incident type, severity, and time of day.
+- Incorporate predictive hotspot analysis to identify areas with elevated future risk.
+- Expand the workflow to support additional campus safety datasets.
+- Continue improving the Python automation pipeline to further reduce manual data preparation.
+
+---
+
+← [Back to Projects](projects.html)

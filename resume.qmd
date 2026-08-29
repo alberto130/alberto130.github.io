@@ -1,0 +1,9 @@
+---
+title: "Resume"
+---
+
+# Resume
+
+You can download my current resume below.
+
+[Download Resume](assets/Alberto_Campos_Resume.pdf)

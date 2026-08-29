@@ -1,0 +1,96 @@
+/* ==========================
+   Project Cards
+========================== */
+
+.project-card {
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    padding: 24px;
+    margin: 40px auto;
+    max-width: 850px;
+    background: white;
+    transition: all 0.2s ease;
+    box-shadow: 0 2px 8px rgba(0,0,0,.05);
+}
+
+.project-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0,0,0,.12);
+}
+
+.project-card img {
+    width: 100%;
+    max-height: 280px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-top: 20px;
+    margin-bottom: 20px;
+}
+
+.project-card h2 {
+    margin-top: 0;
+}
+
+.project-tools {
+    color: #666;
+    font-size: .95rem;
+    margin-bottom: 15px;
+}
+
+.project-button {
+    display: inline-block;
+    margin-top: 20px;
+    padding: 12px 22px;
+    background: #0d6efd;
+    color: white !important;
+    text-decoration: none;
+    border-radius: 8px;
+    font-weight: 600;
+    transition: all .2s ease;
+}
+
+.project-button:hover {
+    background: #0b5ed7;
+    transform: translateY(-2px);
+}
+
+/* ==========================
+   Workflow Diagram
+========================== */
+
+.workflow {
+    text-align: center;
+    margin: 40px 0;
+}
+
+.workflow-step,
+.workflow-result {
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    padding: 18px;
+    background: #fafafa;
+    margin: 0 auto;
+    max-width: 420px;
+    box-shadow: 0 2px 6px rgba(0,0,0,.05);
+}
+
+.workflow-step h3,
+.workflow-result h3 {
+    margin-top: 0;
+    margin-bottom: 8px;
+}
+
+.workflow-arrow {
+    font-size: 2rem;
+    color: #0d6efd;
+    margin: 12px 0;
+    font-weight: bold;
+}
+
+.workflow-results {
+    display: flex;
+    justify-content: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-top: 10px;
+}

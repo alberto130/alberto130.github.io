@@ -1,0 +1,112 @@
+---
+title: "U.S. Data Science Job Market Dashboard"
+---
+
+**Power BI • Power Query • DAX • SQL**
+
+Built an interactive business intelligence dashboard using over 600 U.S. data science job postings to analyze hiring demand, salary trends, employer quality, and the technical skills most requested by employers.
+
+[![](images/dashboard_preview.png)](images/dashboard_preview.png)
+
+---
+
+# Overview
+
+This project explores the U.S. data science job market through an interactive Power BI dashboard built from over 600 job postings. The dashboard enables users to analyze hiring demand, salary trends, employer quality, and the technical skills most frequently requested by employers. By combining data transformation, modeling, and visualization techniques, the project demonstrates how business intelligence tools can transform raw job market data into actionable insights.
+
+---
+
+# Business Problem
+
+Organizations, job seekers, and aspiring data professionals often rely on fragmented job postings to understand the current employment landscape. Without consolidating this information, it can be difficult to identify hiring trends, salary expectations, employer quality, and the technical skills that are most valuable in today's market.
+
+This project addresses that challenge by transforming raw job posting data into an interactive dashboard that enables users to quickly explore and interpret key labor market trends.
+
+---
+
+# Objective
+
+The primary objective of this project was to design an interactive business intelligence dashboard that enables users to:
+
+- Identify hiring demand across different U.S. states.
+- Analyze salary trends by geographic location.
+- Evaluate employer ratings across job postings.
+- Explore the technical skills most frequently requested by employers.
+- Demonstrate how Power BI can transform raw employment data into meaningful business insights through interactive visualizations.
+
+---
+
+# Dataset
+
+The dashboard was built using a publicly available dataset from Kaggle containing U.S. data science job postings. The data was cleaned and transformed in Power BI using Power Query before being modeled for interactive analysis.
+
+| Attribute | Value |
+|-----------|-------|
+| Source | Public Kaggle dataset |
+| Format | CSV |
+| Records | 660 job postings |
+| Variables | 27 |
+| Geographic Scope | United States |
+| Key Fields | Job Title, Salary, Company, Location, Rating, Industry, Technical Skills |
+| Data Preparation | Power Query |
+
+---
+
+# Methodology
+
+The project followed a structured business intelligence workflow to transform raw job posting data into an interactive analytical dashboard.
+
+1. **Data Preparation**
+   - Imported the raw dataset into Power BI.
+   - Cleaned and standardized the data using Power Query.
+   - Removed unnecessary fields and addressed missing or inconsistent values.
+
+2. **Data Modeling**
+   - Created calculated measures using DAX to support key performance indicators and interactive visualizations.
+   - Structured the data model to enable efficient filtering and exploration.
+
+3. **Dashboard Development**
+   - Designed interactive visualizations to analyze salaries, hiring demand, employer ratings, and technical skill requirements.
+   - Incorporated slicers and KPI cards to improve usability and support dynamic analysis.
+
+4. **Dashboard Design**
+   - Organized the dashboard using an executive-style layout that prioritized readability, consistency, and user interaction.
+
+---
+
+# Key Insights
+
+- **Employer ratings varied considerably across the dataset.** Of the 660 job postings analyzed, only **207 positions (31%)** were associated with companies rated **4.0 or higher**, suggesting that highly rated employers represented a relatively small portion of available opportunities.
+
+- **Job availability did not necessarily align with the highest salaries.** California contained the greatest number of job postings (**61**), yet ranked only **16th** in average salary, highlighting that regions with the strongest hiring demand are not always the highest-paying.
+
+- **Python was the dominant technical skill requested by employers.** It appeared in **207 job postings**, nearly doubling the next most requested skill, **Excel (110 postings)**, reinforcing Python's importance within the data science job market.
+
+- **Python proficiency showed little impact on average salary within this dataset.** Comparing positions that required Python to those that did not revealed an average salary difference of less than **$1,000**, suggesting that Python was treated as a baseline expectation rather than a differentiating factor for compensation.
+
+- **Technology-focused industries generated the greatest hiring demand.** The **Computer Software & Hardware** and **IT Services** industries contained the highest number of job postings (**37** and **29**, respectively), indicating that traditional technology sectors remained the primary employers of data science talent.
+
+---
+
+# Lessons Learned
+
+This project reinforced the importance of looking beyond summary statistics and validating findings before drawing conclusions. For example, while Delaware initially appeared to have the highest average salary, further investigation revealed that the result was based on a single job posting, demonstrating how small sample sizes can produce misleading conclusions.
+
+The project also strengthened my understanding of Power BI by providing hands-on experience with Power Query, DAX, data modeling, and dashboard design. More importantly, it emphasized that effective business intelligence is not only about creating visualizations, but also about presenting information in a way that supports informed decision-making.
+
+---
+
+# Future Improvements
+
+If this project were expanded further, I would:
+
+- Incorporate additional and more recent job market data to improve the accuracy and relevance of the analysis.
+- Normalize salary information using geographic cost-of-living adjustments to provide more meaningful regional comparisons.
+- Add time-series analysis to explore hiring trends over multiple years.
+- Publish the dashboard through the Power BI Service to allow users to interact with the dashboard online.
+- Expand the analysis to compare data science roles with related careers such as data analytics, machine learning engineering, and business intelligence.
+- Integrate live or regularly updated job market data through APIs or automated data pipelines to provide a more accurate and current representation of hiring trends, salary expectations, and technical skill demand.
+
+---
+
+← [Back to Projects](projects.html)

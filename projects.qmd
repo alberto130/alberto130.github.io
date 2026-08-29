@@ -1,0 +1,41 @@
+---
+title: "Projects"
+format: html
+---
+
+
+Below are a selection of analytics and business intelligence projects that demonstrate my experience in data visualization, dashboard development, SQL, Python, and machine learning.
+
+::: {.project-card}
+
+## U.S. Data Science Job Market Dashboard
+
+<div class="project-tools">
+
+**Power BI • Power Query • DAX • SQL**
+
+</div>
+
+Built an interactive business intelligence dashboard using over 200 U.S. data science job postings to analyze hiring demand, salary trends, employer quality, and the technical skills most requested by employers.
+
+![](images/dashboard_preview.png)
+
+[**View Project →**](job_market_dashboard.html){.project-button}
+
+:::
+
+::: {.project-card}
+
+## 🗺 Micromobility Safety Analytics Dashboard
+
+**Python • ArcGIS Pro • ArcGIS Online • ETL**
+
+Developed an end-to-end geospatial analytics solution that transformed raw campus incident records into interactive dashboards and publication-quality hotspot maps through Python automation, geocoding, and spatial analysis.
+
+![](images/micromobility_hotspots.jpg)
+
+[**View Project →**](micromobility_safety_analytics.html){.project-button}
+
+[**🗺 Launch Interactive Dashboard**](https://ucr.maps.arcgis.com/apps/dashboards/870b15ce6ec74f51b60f621985b8ae29#){.project-button}
+
+:::

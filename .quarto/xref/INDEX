@@ -1,0 +1,23 @@
+{
+  "about.qmd": {
+    "about.html": "922cf919"
+  },
+  "index.qmd": {
+    "index.html": "cb20b6cd"
+  },
+  "experience.qmd": {
+    "experience.html": "307935bf"
+  },
+  "job_market_dashboard.qmd": {
+    "job_market_dashboard.html": "f6bdcaf0"
+  },
+  "projects.qmd": {
+    "projects.html": "c631832c"
+  },
+  "resume.qmd": {
+    "resume.html": "d5495aec"
+  },
+  "micromobility_safety_analytics.qmd": {
+    "micromobility_safety_analytics.html": "afe0d0f6"
+  }
+}

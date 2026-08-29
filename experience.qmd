@@ -1,0 +1,38 @@
+---
+title: "Experience"
+---
+
+My professional experience combines business analytics, operational decision-making, and data-driven problem solving. Through my internship at the University of California, Riverside and previous operational experience at Target, I have developed a foundation in transforming data into actionable business insights.
+
+
+## Business Analytics Intern
+**University of California, Riverside – Health, Wellbeing & Safety**  
+*March 2026 – June 2026*
+
+During my internship, I worked on business analytics and geospatial reporting projects that supported university operations and decision-making. My responsibilities included building Python ETL workflows, improving data quality, developing ArcGIS dashboards and layouts, and collaborating with stakeholders to deliver data-driven solutions.
+
+---
+
+## General Merchandise Expert
+**Target**  
+*August 2023 – February 2026*
+
+While completing my undergraduate degree, I worked as a General Merchandise Expert where I managed inventory, monitored product demand, and supported day-to-day retail operations. This experience strengthened my attention to detail, operational decision-making, and ability to work effectively in fast-paced, team-oriented environments.
+
+---
+
+## Education
+
+### Georgia Institute of Technology
+**Master of Science in Analytics**  
+*August 2026 – Present*
+
+### University of California, Riverside
+**B.S. Business Administration – Information Systems**  
+*Graduated with a 3.74 GPA*
+
+---
+
+## Certifications
+
+- IBM Data Science Professional Certificate
