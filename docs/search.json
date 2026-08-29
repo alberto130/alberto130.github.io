@@ -1,0 +1,128 @@
+[
+  {
+    "objectID": "resume.html",
+    "href": "resume.html",
+    "title": "Resume",
+    "section": "",
+    "text": "Resume\nYou can download my current resume below.\nDownload Resume"
+  },
+  {
+    "objectID": "micromobility_safety_analytics.html",
+    "href": "micromobility_safety_analytics.html",
+    "title": "Micromobility Safety Analytics Dashboard",
+    "section": "",
+    "text": "Python • ArcGIS Pro • ArcGIS Online • ETL\nDeveloped an end-to-end geospatial analytics solution to identify micromobility incident hotspots across the UC Riverside campus. The project involved building Python ETL workflows, geocoding incident locations, and creating interactive dashboards and publication-quality maps to support campus safety analysis.\n🗺 Launch Interactive Dashboard"
+  },
+  {
+    "objectID": "micromobility_safety_analytics.html#cleaning-standardization",
+    "href": "micromobility_safety_analytics.html#cleaning-standardization",
+    "title": "Micromobility Safety Analytics Dashboard",
+    "section": "1. Cleaning & Standardization",
+    "text": "1. Cleaning & Standardization\nBefore any geospatial analysis could be performed, the raw incident data required cleaning and standardization. Campus locations contained abbreviations, inconsistent naming conventions, misspellings, and missing values that would reduce geocoding accuracy.\nThis script removed incomplete records, standardized location names into a consistent format, and prepared the dataset for automated geocoding.\n# Remove extra spaces\nincident_df[\"Location\"] = incident_df[\"Location\"].str.strip()\n\n# Remove rows with missing locations\nincident_df = incident_df.dropna(subset=[\"Location\"])\n\n# Location Name Standardization\nlocation_fixes = {\n    \"HUB\": \"Highlander Union Building\",\n    \"A&I\": \"Aberdeen-Inverness\",\n    \"AI bike cage\": \"Aberdeen-Inverness\",\n    \"CHASS\": \"College of Humanities Arts and Social Sciences\",\n    \"SRC\": \"Student Recreation Center\",\n    \"SRC North\": \"Student Recreation Center North\",\n    \"SRC South\": \"Student Recreation Center South\",\n    ...\n}\n\n# Apply location replacements\nincident_df[\"Location\"] = (\n    incident_df[\"Location\"]\n    .replace(location_fixes)\n)"
+  },
+  {
+    "objectID": "micromobility_safety_analytics.html#automated-geocoding",
+    "href": "micromobility_safety_analytics.html#automated-geocoding",
+    "title": "Micromobility Safety Analytics Dashboard",
+    "section": "2. Automated Geocoding",
+    "text": "2. Automated Geocoding\nOnce the incident records were cleaned, the next step was to convert campus locations into geographic coordinates for use in ArcGIS. Rather than geocoding every incident individually, the workflow first identified each unique campus location, requested its coordinates through the Nominatim geocoding service, and stored the results in a lookup table.\nThe saved coordinates were then mapped back to every incident record, reducing redundant API requests while creating a consistent, GIS-ready dataset for spatial analysis.\ncoordinate_lookup = {}\n\nunique_locations = incident_df[\"Location\"].unique()\n\nprint(\"Starting geocoding process...\")\n\nfor location in unique_locations:\n\n    lat, lon = get_coordinates(location)\n    coordinate_lookup[location] = (lat, lon)\n\n    print(f\"{location} → {lat}, {lon}\")\n\n    time.sleep(1)\n\nincident_df[\"Latitude\"] = (\n    incident_df[\"Location\"]\n    .map(lambda loc: coordinate_lookup[loc][0])\n)\n\nincident_df[\"Longitude\"] = (\n    incident_df[\"Location\"]\n    .map(lambda loc: coordinate_lookup[loc][1])\n)"
+  },
+  {
+    "objectID": "micromobility_safety_analytics.html#building-the-reference-dataset",
+    "href": "micromobility_safety_analytics.html#building-the-reference-dataset",
+    "title": "Micromobility Safety Analytics Dashboard",
+    "section": "3. Building the Reference Dataset",
+    "text": "3. Building the Reference Dataset\nTo improve the long-term usability of the workflow, I developed a script that generated a reusable reference dataset containing standardized campus locations and their corresponding geographic coordinates. Instead of rebuilding location data for future analyses, this reference table provided a centralized source for consistent location names and coordinates.\nCreating this dataset made the workflow easier to maintain, reduced repetitive processing, and established a foundation that could support future campus safety projects.\n# Select Relevant Columns\nreference_df = combined_df[\n    [\"Location\", \"Latitude\", \"Longitude\"]\n]\n\n# Remove Duplicate Locations\nreference_df = (\n    reference_df\n    .drop_duplicates(subset=[\"Location\"])\n)\n\n# Create Standard Name Column\nreference_df[\"Standard_Name\"] = (\n    reference_df[\"Location\"]\n)\n\n# Rename Columns\nreference_df = reference_df.rename(\n    columns={\n        \"Location\": \"Alias\"\n    }\n)\n\n# Export Reference Dataset\nreference_df.to_excel(\n    OUTPUT_FILE,\n    index=False\n)"
+  },
+  {
+    "objectID": "micromobility_safety_analytics.html#combining-annual-datasets",
+    "href": "micromobility_safety_analytics.html#combining-annual-datasets",
+    "title": "Micromobility Safety Analytics Dashboard",
+    "section": "4. Combining Annual Datasets",
+    "text": "4. Combining Annual Datasets\nAfter each year’s incident records had been cleaned and geocoded, the final step was to combine them into a single master dataset for analysis. Each record was tagged with its corresponding year before being merged, creating a unified dataset that powered both the interactive ArcGIS dashboard and the publication-quality hotspot map.\nBy consolidating multiple years of incident data into one dataset, the workflow made it possible to analyze long-term spatial patterns while maintaining a repeatable process for incorporating future data.\nYEARS = [2023, 2024, 2025]\n\ndataframes = []\n\nfor year in YEARS:\n\n    input_file = (\n        f\"01_Clean_Data\\\\geocoded_{year}_data.xlsx\"\n    )\n\n    incident_df = pd.read_excel(input_file)\n\n    incident_df[\"Year\"] = year\n\n    dataframes.append(incident_df)\n\ncombined_df = pd.concat(\n    dataframes,\n    ignore_index=True\n)\n\ncombined_df.to_excel(\n    OUTPUT_FILE,\n    index=False\n)"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "Alberto Campos",
+    "section": "",
+    "text": "I’m a Business Analytics professional and incoming Georgia Tech M.S. Analytics student passionate about transforming data into actionable business insights through business intelligence, data visualization, and analytical problem solving.\nBelow you’ll find a selection of projects demonstrating my experience with Power BI, SQL, Python, and data analytics.\n\n\n\n\n\n\nPower BI • Power Query • DAX • SQL\nDeveloped an interactive business intelligence dashboard to analyze U.S. data science job postings, identifying trends in salaries, hiring demand, employer ratings, and technical skill requirements. The dashboard allows users to explore the data through dynamic filters and executive-style visualizations.\n\n\n\nView Project →\n\nExplore the full case study to learn more about the project’s objectives, methodology, dashboard design, and key insights."
+  },
+  {
+    "objectID": "index.html#featured-work",
+    "href": "index.html#featured-work",
+    "title": "Alberto Campos",
+    "section": "",
+    "text": "Power BI • Power Query • DAX • SQL\nDeveloped an interactive business intelligence dashboard to analyze U.S. data science job postings, identifying trends in salaries, hiring demand, employer ratings, and technical skill requirements. The dashboard allows users to explore the data through dynamic filters and executive-style visualizations.\n\n\n\nView Project →\n\nExplore the full case study to learn more about the project’s objectives, methodology, dashboard design, and key insights."
+  },
+  {
+    "objectID": "about.html",
+    "href": "about.html",
+    "title": "About",
+    "section": "",
+    "text": "About this site"
+  },
+  {
+    "objectID": "experience.html",
+    "href": "experience.html",
+    "title": "Experience",
+    "section": "",
+    "text": "My professional experience combines business analytics, operational decision-making, and data-driven problem solving. Through my internship at the University of California, Riverside and previous operational experience at Target, I have developed a foundation in transforming data into actionable business insights."
+  },
+  {
+    "objectID": "experience.html#business-analytics-intern",
+    "href": "experience.html#business-analytics-intern",
+    "title": "Experience",
+    "section": "Business Analytics Intern",
+    "text": "Business Analytics Intern\nUniversity of California, Riverside – Health, Wellbeing & Safety\nMarch 2026 – June 2026\nDuring my internship, I worked on business analytics and geospatial reporting projects that supported university operations and decision-making. My responsibilities included building Python ETL workflows, improving data quality, developing ArcGIS dashboards and layouts, and collaborating with stakeholders to deliver data-driven solutions."
+  },
+  {
+    "objectID": "experience.html#general-merchandise-expert",
+    "href": "experience.html#general-merchandise-expert",
+    "title": "Experience",
+    "section": "General Merchandise Expert",
+    "text": "General Merchandise Expert\nTarget\nAugust 2023 – February 2026\nWhile completing my undergraduate degree, I worked as a General Merchandise Expert where I managed inventory, monitored product demand, and supported day-to-day retail operations. This experience strengthened my attention to detail, operational decision-making, and ability to work effectively in fast-paced, team-oriented environments."
+  },
+  {
+    "objectID": "experience.html#education",
+    "href": "experience.html#education",
+    "title": "Experience",
+    "section": "Education",
+    "text": "Education\n\nGeorgia Institute of Technology\nMaster of Science in Analytics\nAugust 2026 – Present\n\n\nUniversity of California, Riverside\nB.S. Business Administration – Information Systems\nGraduated with a 3.74 GPA"
+  },
+  {
+    "objectID": "experience.html#certifications",
+    "href": "experience.html#certifications",
+    "title": "Experience",
+    "section": "Certifications",
+    "text": "Certifications\n\nIBM Data Science Professional Certificate"
+  },
+  {
+    "objectID": "job_market_dashboard.html",
+    "href": "job_market_dashboard.html",
+    "title": "U.S. Data Science Job Market Dashboard",
+    "section": "",
+    "text": "Power BI • Power Query • DAX • SQL\nBuilt an interactive business intelligence dashboard using over 600 U.S. data science job postings to analyze hiring demand, salary trends, employer quality, and the technical skills most requested by employers.\n\n\n\nOverview\nThis project explores the U.S. data science job market through an interactive Power BI dashboard built from over 600 job postings. The dashboard enables users to analyze hiring demand, salary trends, employer quality, and the technical skills most frequently requested by employers. By combining data transformation, modeling, and visualization techniques, the project demonstrates how business intelligence tools can transform raw job market data into actionable insights.\n\n\n\nBusiness Problem\nOrganizations, job seekers, and aspiring data professionals often rely on fragmented job postings to understand the current employment landscape. Without consolidating this information, it can be difficult to identify hiring trends, salary expectations, employer quality, and the technical skills that are most valuable in today’s market.\nThis project addresses that challenge by transforming raw job posting data into an interactive dashboard that enables users to quickly explore and interpret key labor market trends.\n\n\n\nObjective\nThe primary objective of this project was to design an interactive business intelligence dashboard that enables users to:\n\nIdentify hiring demand across different U.S. states.\nAnalyze salary trends by geographic location.\nEvaluate employer ratings across job postings.\nExplore the technical skills most frequently requested by employers.\nDemonstrate how Power BI can transform raw employment data into meaningful business insights through interactive visualizations.\n\n\n\n\nDataset\nThe dashboard was built using a publicly available dataset from Kaggle containing U.S. data science job postings. The data was cleaned and transformed in Power BI using Power Query before being modeled for interactive analysis.\n\n\n\n\n\n\n\nAttribute\nValue\n\n\n\n\nSource\nPublic Kaggle dataset\n\n\nFormat\nCSV\n\n\nRecords\n660 job postings\n\n\nVariables\n27\n\n\nGeographic Scope\nUnited States\n\n\nKey Fields\nJob Title, Salary, Company, Location, Rating, Industry, Technical Skills\n\n\nData Preparation\nPower Query\n\n\n\n\n\n\nMethodology\nThe project followed a structured business intelligence workflow to transform raw job posting data into an interactive analytical dashboard.\n\nData Preparation\n\nImported the raw dataset into Power BI.\nCleaned and standardized the data using Power Query.\nRemoved unnecessary fields and addressed missing or inconsistent values.\n\nData Modeling\n\nCreated calculated measures using DAX to support key performance indicators and interactive visualizations.\nStructured the data model to enable efficient filtering and exploration.\n\nDashboard Development\n\nDesigned interactive visualizations to analyze salaries, hiring demand, employer ratings, and technical skill requirements.\nIncorporated slicers and KPI cards to improve usability and support dynamic analysis.\n\nDashboard Design\n\nOrganized the dashboard using an executive-style layout that prioritized readability, consistency, and user interaction.\n\n\n\n\n\nKey Insights\n\nEmployer ratings varied considerably across the dataset. Of the 660 job postings analyzed, only 207 positions (31%) were associated with companies rated 4.0 or higher, suggesting that highly rated employers represented a relatively small portion of available opportunities.\nJob availability did not necessarily align with the highest salaries. California contained the greatest number of job postings (61), yet ranked only 16th in average salary, highlighting that regions with the strongest hiring demand are not always the highest-paying.\nPython was the dominant technical skill requested by employers. It appeared in 207 job postings, nearly doubling the next most requested skill, Excel (110 postings), reinforcing Python’s importance within the data science job market.\nPython proficiency showed little impact on average salary within this dataset. Comparing positions that required Python to those that did not revealed an average salary difference of less than $1,000, suggesting that Python was treated as a baseline expectation rather than a differentiating factor for compensation.\nTechnology-focused industries generated the greatest hiring demand. The Computer Software & Hardware and IT Services industries contained the highest number of job postings (37 and 29, respectively), indicating that traditional technology sectors remained the primary employers of data science talent.\n\n\n\n\nLessons Learned\nThis project reinforced the importance of looking beyond summary statistics and validating findings before drawing conclusions. For example, while Delaware initially appeared to have the highest average salary, further investigation revealed that the result was based on a single job posting, demonstrating how small sample sizes can produce misleading conclusions.\nThe project also strengthened my understanding of Power BI by providing hands-on experience with Power Query, DAX, data modeling, and dashboard design. More importantly, it emphasized that effective business intelligence is not only about creating visualizations, but also about presenting information in a way that supports informed decision-making.\n\n\n\nFuture Improvements\nIf this project were expanded further, I would:\n\nIncorporate additional and more recent job market data to improve the accuracy and relevance of the analysis.\nNormalize salary information using geographic cost-of-living adjustments to provide more meaningful regional comparisons.\nAdd time-series analysis to explore hiring trends over multiple years.\nPublish the dashboard through the Power BI Service to allow users to interact with the dashboard online.\nExpand the analysis to compare data science roles with related careers such as data analytics, machine learning engineering, and business intelligence.\nIntegrate live or regularly updated job market data through APIs or automated data pipelines to provide a more accurate and current representation of hiring trends, salary expectations, and technical skill demand.\n\n\n← Back to Projects"
+  },
+  {
+    "objectID": "projects.html",
+    "href": "projects.html",
+    "title": "Projects",
+    "section": "",
+    "text": "Below are a selection of analytics and business intelligence projects that demonstrate my experience in data visualization, dashboard development, SQL, Python, and machine learning."
+  },
+  {
+    "objectID": "projects.html#u.s.-data-science-job-market-dashboard",
+    "href": "projects.html#u.s.-data-science-job-market-dashboard",
+    "title": "Projects",
+    "section": "U.S. Data Science Job Market Dashboard",
+    "text": "U.S. Data Science Job Market Dashboard\n\nPower BI • Power Query • DAX • SQL\n\nBuilt an interactive business intelligence dashboard using over 200 U.S. data science job postings to analyze hiring demand, salary trends, employer quality, and the technical skills most requested by employers.\n\nView Project →"
+  },
+  {
+    "objectID": "projects.html#micromobility-safety-analytics-dashboard",
+    "href": "projects.html#micromobility-safety-analytics-dashboard",
+    "title": "Projects",
+    "section": "🗺 Micromobility Safety Analytics Dashboard",
+    "text": "🗺 Micromobility Safety Analytics Dashboard\nPython • ArcGIS Pro • ArcGIS Online • ETL\nDeveloped an end-to-end geospatial analytics solution that transformed raw campus incident records into interactive dashboards and publication-quality hotspot maps through Python automation, geocoding, and spatial analysis.\n\nView Project →\n🗺 Launch Interactive Dashboard"
+  }
+]
